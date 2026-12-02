@@ -1,0 +1,21 @@
+{
+  "name": "dsh-ui-testing",
+  "version": "0.3.0-v1.4",
+  "private": true,
+  "type": "module",
+  "description": "UI Testing workbench for DeepSeek Harness with a pinned private Explorer runtime",
+  "engines": { "dsh": "0.2.2-rc.5", "node": ">=24.9.0" },
+  "peerDependencies": { "@deepseek-ai/dsh-typert-protocol": "0.2.2-rc.5" },
+  "exports": {
+    ".": "./src/host/index.js",
+    "./client": "./lib/client.js",
+    "./typert": "./src/host/typert.js",
+    "./remote": "./src/shared/remote.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": ["src/host", "src/shared", "src/browser", "src/explorer", "src/ai", "src/automation", "src/visual", "lib/client.js", "scripts/b3-owned-runner.mjs", "fixtures", "tests/fixtures/explorer/b3-owned.html", "cordis.patch.yml", "locale", "icon.svg", "README.md", "THIRD-PARTY.json", "vendor/playwright-core/1.59.1"],
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" }, "client": { "platform": "web" } },
+  "scripts": { "build": "node scripts/build.mjs", "test:unit": "node --test tests/client.contract.test.mjs tests/package.contract.test.mjs" }
+}

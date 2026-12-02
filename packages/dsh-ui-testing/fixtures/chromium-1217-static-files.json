@@ -1,0 +1,125 @@
+{
+  "cache": "/Users/shishanshan/Library/Caches/dsh-ui-testing-playwright-1.59.1",
+  "files": [
+    {
+      "path": ".links/cfce31da2afb3c7891e993793bc729bd5966b08d",
+      "bytes": 47,
+      "sha256": "66c8104bdbca905dccf62a0e883b02cd3625176303ed9c974c543c096566a24a"
+    },
+    {
+      "path": "chromium_headless_shell-1217/DEPENDENCIES_VALIDATED",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "chromium_headless_shell-1217/INSTALLATION_COMPLETE",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "chromium_headless_shell-1217/chrome-headless-shell-mac-arm64/ABOUT",
+      "bytes": 248,
+      "sha256": "34d078ce3003087a8374e7c6156fda374769b8047d6ddaf419d66414aa48edfb"
+    },
+    {
+      "path": "chromium_headless_shell-1217/chrome-headless-shell-mac-arm64/LICENSE.headless_shell",
+      "bytes": 1741976,
+      "sha256": "09d2153b56e27616a5402096aaccaf0f363a42c6a3a6bf085f204956eaf2eb9b"
+    },
+    {
+      "path": "chromium_headless_shell-1217/chrome-headless-shell-mac-arm64/PrivacySandboxAttestationsPreloaded/manifest.json",
+      "bytes": 122,
+      "sha256": "51c311a4ba03140bcd1c827f8d93dba50cadda736925903b26e95609275dbffd"
+    },
+    {
+      "path": "chromium_headless_shell-1217/chrome-headless-shell-mac-arm64/PrivacySandboxAttestationsPreloaded/privacy-sandbox-attestations.dat",
+      "bytes": 7624,
+      "sha256": "59e345dc13aedee9ea46b92e58300ecaca944aaea9384c7af885400ac2ae8806"
+    },
+    {
+      "path": "chromium_headless_shell-1217/chrome-headless-shell-mac-arm64/chrome-headless-shell",
+      "bytes": 156668208,
+      "sha256": "a8a0ac2829aeaa132389b001640fb835bdc93a49fb7f26af0c3de0df3ee4d66f"
+    },
+    {
+      "path": "chromium_headless_shell-1217/chrome-headless-shell-mac-arm64/headless_command_resources.pak",
+      "bytes": 2923,
+      "sha256": "73249ec7ee37e8cfa7bcc3d13ffaddfa95ed9f0c528db3b30d1bb51b59171bdd"
+    },
+    {
+      "path": "chromium_headless_shell-1217/chrome-headless-shell-mac-arm64/headless_lib_data.pak",
+      "bytes": 751504,
+      "sha256": "cff3eff4ec283bfda43fb78d405f3b44a2f99f820f9b2e93673072f8acb5e6d8"
+    },
+    {
+      "path": "chromium_headless_shell-1217/chrome-headless-shell-mac-arm64/headless_lib_strings.pak",
+      "bytes": 4216088,
+      "sha256": "0a4dd8460ca615271b5f572ab7253373119ac6a90d66a66d02f5321749ae03a9"
+    },
+    {
+      "path": "chromium_headless_shell-1217/chrome-headless-shell-mac-arm64/icudtl.dat",
+      "bytes": 10822192,
+      "sha256": "1cf67874b5a87a8363a86fb3f81e3cbbed54d389062dab8fb52308d5cf8c8612"
+    },
+    {
+      "path": "chromium_headless_shell-1217/chrome-headless-shell-mac-arm64/libEGL.dylib",
+      "bytes": 91952,
+      "sha256": "bc3d715f93f5b033a43e5863bb4f12a8dff2de8726d2a6d637d9358ea308ce9a"
+    },
+    {
+      "path": "chromium_headless_shell-1217/chrome-headless-shell-mac-arm64/libGLESv2.dylib",
+      "bytes": 6807536,
+      "sha256": "7a977156fc6ee1d117e6962e514fc70296399a24f9a8a201cbd2fd85320d2dd2"
+    },
+    {
+      "path": "chromium_headless_shell-1217/chrome-headless-shell-mac-arm64/libvk_swiftshader.dylib",
+      "bytes": 16524720,
+      "sha256": "29bc372d83bc34c7255f4571280bd8cfcbb689a8a3817d118cfc68460d05caf7"
+    },
+    {
+      "path": "chromium_headless_shell-1217/chrome-headless-shell-mac-arm64/resources/accessibility/reading_mode_gdocs_helper/content.js",
+      "bytes": 439,
+      "sha256": "6c0aeaaf9a71ad68aa45764c111e70bb23aa0fbf406644a375b6b709cbbe4b6e"
+    },
+    {
+      "path": "chromium_headless_shell-1217/chrome-headless-shell-mac-arm64/resources/accessibility/reading_mode_gdocs_helper/gdocs_script.js",
+      "bytes": 1425,
+      "sha256": "d291adabcfcb1a4a4a2ffacdd9d04fdb473ab0d6903556bef7446be9c3646d86"
+    },
+    {
+      "path": "chromium_headless_shell-1217/chrome-headless-shell-mac-arm64/resources/accessibility/reading_mode_gdocs_helper_manifest.json",
+      "bytes": 2375,
+      "sha256": "2320411714a37b90139f2542aada491ad5808037f829a3589c4a23c352127088"
+    },
+    {
+      "path": "chromium_headless_shell-1217/chrome-headless-shell-mac-arm64/v8_context_snapshot.arm64.bin",
+      "bytes": 715800,
+      "sha256": "8737a2d73554cffa6b83b1d500298bcd4bb7fe9a8e8ac74a158506ac769f9e3c"
+    },
+    {
+      "path": "chromium_headless_shell-1217/chrome-headless-shell-mac-arm64/vk_swiftshader_icd.json",
+      "bytes": 110,
+      "sha256": "d717d915e31e7c27948b80b36ab34e2d897888114c5c7d0af835f93eb53e58f5"
+    },
+    {
+      "path": "ffmpeg-1011/COPYING.LGPLv2.1",
+      "bytes": 26526,
+      "sha256": "b634ab5640e258563c536e658cad87080553df6f34f62269a21d554844e58bfe"
+    },
+    {
+      "path": "ffmpeg-1011/DEPENDENCIES_VALIDATED",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "ffmpeg-1011/INSTALLATION_COMPLETE",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "ffmpeg-1011/ffmpeg-mac",
+      "bytes": 2580312,
+      "sha256": "662398c99429f5493ff0ff40cdcd97ea25132addcbdedafd0741389964147825"
+    }
+  ]
+}

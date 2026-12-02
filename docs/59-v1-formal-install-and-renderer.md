@@ -1,0 +1,9 @@
+# 当前 Desktop 安装与交付进度
+
+**当前正式 Profile 已安装并保持启用 `dsh-ui-testing@0.3.0-v1.2`，仍未完成最终交付验收。** 官方实时 Manager 返回 `applied`，没有重启 Desktop。目前最直接的继续条件是可稳定定位现有正式 Desktop Renderer 窗口。
+
+- [V1.1 正式安装](../artifacts/v1.1-formal-install-evidence/install-receipt.json)：精确归档按用户授权冷导入、原装 Manager 受限安装，然后由实时 Manager 启用。安装前及受限子进程读回离线、禁生命周期和禁 pnpmfile；不联网安装，不改绑共享 CAS。部分早期受限尝试因本地政策元数据和精确临时路径受阻，Manager 回退了 manifest/锁，但保留了允许的候选缓存；已在随后成功安装和读回处理，不清理共享缓存。未启用其他插件。
+- [V1.2 归档](../artifacts/dsh-ui-testing-0.3.0-v1.2.tgz) SHA-256 `eb9d9885a0952253bc979df84bd3c93d4da60a08bbe5d2f47c1b0392dffb8300`。加入插件级可选模型路由和仅记录 provider/model/finish/usage 的收据。实测正式全局默认是 `deepseek-account/deepseek-flash`；不改全局，单独将 UI Testing 配到用户明确要求的 `magpie-anthropic/ai-lingxi/gpt-6.2-sol`。[精确安装态读回](../artifacts/v1.2-formal-install-evidence/live-verification.json)全部 514 个文件逐字节一致，保持启用。63 个针对性已验证合同通过（21 Client/package + 42 workflow/design/adapter）。旧 V1.1 归档及证据保留。
+- [正式缓存读回](../artifacts/v1.2-formal-install-evidence/cache-readback.json)：两版各 1 条归档索引及有效标记；V1.1 预检缺 475 个内容文件、V1.2 预检缺 4 个；完成后两版所有候选文件地址摘要一致，store 路径未改绑。比对原 lock graph `packages`、`snapshots` 和直接依赖只新增最终 `dsh-ui-testing`；既有三个本地 `link:` 目标和 inode 未变。工作流配置使用原装跨进程文件锁和原装原子写保存，逐项断言其他 Profile 行不变，通过现有 Host 的配置 watch 生效。
+- Renderer：正式已看到唯一 `UI Testing` 侧栏，实际指针选中后观察到主标题和项目表单；通过现有 UI 新建 `V1 Desktop Synthetic Acceptance`，真实持久化读回为一个。[项目收据](../artifacts/v1.2-formal-install-evidence/renderer-project-readback.json)。V1.2 以后尝试前置并打开工作台，窗口在多次采样中有时存在、有时 AX 无标准窗口，部分按钮出视窗时坐标高度为 0，不能安全点击或截图；未确认运行已提交。因此正式 Renderer 启动/取消、结果、证据预览、报告导出和截图**尚未完成**。
+- 模型：真实 Provider 的[普通 DSH Agent 三模式](../artifacts/v1.1-real-agent-design-validation.jsonl)及[新路由/收据合同](../packages/dsh-ui-testing/tests/v1-model.test.mjs#L27-L43)已验证；插件自身业务入口实际模型调用与收据尚未产生，不把隔离或 Agent 数据充当正式结果。已有正式连接继续复用，无需新增密钥。Chromium、Automation、Visual 的此前[真实受控隔离验收](../artifacts/b5-host-W4qz1h/summary.json)仍有效；外部业务站未实测。

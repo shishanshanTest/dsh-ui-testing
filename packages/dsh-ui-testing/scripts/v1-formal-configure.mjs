@@ -1,0 +1,45 @@
+// Operator-only configuration of the authorized running Desktop installation. No model call.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {createHash} from 'node:crypto';
+import {createRequire} from 'node:module';
+import path from 'node:path';
+import {pathToFileURL} from 'node:url';
+const [dir,dataRoot,nodeExecutable,expectedPatch,mode]=process.argv.slice(2);
+assert.ok(process.versions.electron==='44.7.0'&&['browser','ai'].includes(mode));
+const home=path.resolve(dir,'../..');
+assert.equal(dir,path.join(home,'profiles/desktop'));
+assert.equal(home,path.join(process.env.HOME,'.dsh'));
+for(const file of [dir,dataRoot,nodeExecutable])assert.equal(fs.realpathSync(file),file);
+assert.ok(!dataRoot.startsWith(home+'/'));
+const ds=fs.lstatSync(dataRoot);assert.ok(ds.isDirectory()&&ds.uid===process.getuid()&&(ds.mode&0o777)===0o700);
+const anchor=path.join(process.resourcesPath,'app.asar/dsh/node_modules/@deepseek-ai/dsh/package.json');
+const req=createRequire(anchor);assert.equal(req(anchor).version,'0.2.2-rc.5');
+const load=key=>import(pathToFileURL(req.resolve('@deepseek-ai/'+key)));
+const {withFileLock,writeFileAtomic}=await load('dsh-atomic-write');
+const {entryListSchema}=await load('cordis-plugin-include');
+const boot=await load('dsh-app-boot');
+const yaml=req('js-yaml');const patchPath=path.join(dir,'cordis.patch.yml'),manifest=path.join(dir,'package.json');
+const digest=data=>createHash('sha256').update(data).digest('hex');
+const id='ui-testing',name='dsh-ui-testing';
+await withFileLock(manifest,async()=>{
+ assert.ok(!fs.existsSync(path.join(dir,'.plugin-manager/run.json')));
+ const read=()=>boot.loadProfileDirectory('dsh',dir,anchor);
+ const original=read();assert.ok(original.layers.some(row=>row.packageName===name));
+ const compose=profile=>boot.composeEntries([...profile.layers.map(row=>row.patches),profile.patches]);
+ const before=fs.readFileSync(patchPath,'utf8');assert.equal(digest(before),expectedPatch);
+ const doc=yaml.load(before,{schema:entryListSchema});assert.ok(Array.isArray(doc));
+ const own=doc.findIndex(row=>row.id===id);assert.ok(own===-1||mode==='ai','unexpected pre-existing UI Testing options');
+ const prior=compose(original);assert.equal(prior.filter(row=>row.id===id&&row.name===name).length,1);
+ const work={enabled:true,profileDirectory:dir,dataRoot,nodeExecutable,aiDesign:mode==='ai',...(mode==='ai'?{aiModel:{provider:'magpie-anthropic',model:'ai-lingxi/gpt-6.2-sol'}}:{})};
+ // Preserve every existing byte (including comments and custom !!js blocks). During AI setup append a later owned override.
+ const appended=yaml.dump([{id,name,config:{localFixtureWorkflow:work}}],{noRefs:true});
+ const next=before+(before.endsWith('\n')?'':'\n')+appended;
+ const nextPatches=yaml.load(next,{schema:entryListSchema});assert.deepEqual(nextPatches.slice(0,doc.length),doc);
+ const nextRows=compose({...original,patches:nextPatches});
+ assert.deepEqual(nextRows.filter(row=>row.id!==id),prior.filter(row=>row.id!==id));
+ assert.deepEqual(nextRows.find(row=>row.id===id).config.localFixtureWorkflow,work);
+ await writeFileAtomic(patchPath,next,{mode:0o600});
+ assert.equal(fs.readFileSync(patchPath,'utf8'),next);
+ console.log(JSON.stringify({row:id,mode,previousSha256:digest(before),currentSha256:digest(next),unrelatedRowsUnchanged:true,usesNativePackageLock:true}));
+},{waitMs:500});
